@@ -1,0 +1,24 @@
+{
+  "name": "island-reader-momobook",
+  "version": "0.1.0",
+  "description": "島讀、汐頁與四款閱讀桌面的離線互動原型",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && node tide/build.mjs && node studies/build.mjs && node island/build.mjs && node island/build-gallery.mjs",
+    "test": "npm run build && npm run test:calendar && npm run test:tide && npm run test:studies && npm run test:island",
+    "test:calendar": "node --test island/check-calendar.mjs",
+    "test:tide": "node tide/check-ui.mjs",
+    "test:studies": "node studies/check-ui.mjs && node studies/check-device.mjs",
+    "test:island": "node island/check-ui.mjs && node island/check-gestures.mjs && node island/check-sections.mjs && node island/check-final-screens.mjs && node island/check-gallery.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}
